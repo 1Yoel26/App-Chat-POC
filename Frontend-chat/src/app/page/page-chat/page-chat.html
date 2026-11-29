@@ -8,7 +8,7 @@
 
 <form
     class="container-form"
-    [formGroup]="formulaireChat">
+    [formGroup]="formChat">
 
     <mat-radio-group
         formControlName="auteur">
@@ -43,12 +43,13 @@
 
             </textarea>
 
+            @if (!formValide) {
+                <mat-error>Merci de saisir votre message.</mat-error>
+            }
+            
         </mat-form-field>
 
-        <button
-            mat-icon-button
-            type="button"
-            (click)="envoyer()">
+        <button mat-icon-button type="button" (click)="envoyerMessage()" [disabled]="!formChat.valid">
 
             <mat-icon>
                 send
@@ -63,15 +64,56 @@
 
 <div class="div-chat">
 
+    @if (lastMessage) {
 
-    @for (unMessage of listDesMessages; track $index) {
+        @if (lastMessage.auteur=="Client") {
+                    <app-message-client
+                    [id]="lastMessage.idMessage"
+                    [auteur]="lastMessage.auteur"
+                    [date]="lastMessage.dateEnvoi | date:'dd/MM/yyyy HH:mm'"
+                    [text]="lastMessage.contenuMessage"
+                    ></app-message-client>
+                }
 
-        <app-message-client
-        date="{{unMessage.dateEnvoi}}"
-        [auteur]="unMessage.auteur"
-        [text]="unMessage.contenuMessage">
-        </app-message-client>
-        
+                @else if (lastMessage.auteur=="Support") {
+
+                    <app-message-support
+                    [id]="lastMessage.idMessage"
+                    [auteur]="lastMessage.auteur"
+                    [date]="lastMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
+                    [text]="lastMessage.contenuMessage"
+                    ></app-message-support>
+                } 
+
     }
+
+
+    @if (listeMessages$ | async; as listeMessages) {
+
+        @for (unMessage of listeMessages; track $index) {
+        
+
+            @if (unMessage.auteur=="Client") {
+                    <app-message-client
+                    [id]="unMessage.idMessage"
+                    [auteur]="unMessage.auteur"
+                    [date]="unMessage.dateEnvoi | date:'dd/MM/yyyy HH:mm'"
+                    [text]="unMessage.contenuMessage"
+                    ></app-message-client>
+                }
+
+                @else if (unMessage.auteur=="Support") {
+
+                    <app-message-support
+                    [id]="unMessage.idMessage"
+                    [auteur]="unMessage.auteur"
+                    [date]="unMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
+                    [text]="unMessage.contenuMessage"
+                    ></app-message-support>
+                } 
+            }
+    }
+
+    
 
 </div>

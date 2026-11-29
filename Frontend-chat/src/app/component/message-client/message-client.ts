@@ -8,8 +8,9 @@ import { Component, Input } from '@angular/core';
 })
 export class MessageClient {
 
-  @Input() date!: string
-  @Input() auteur!: string
-  @Input() text!: string
+  @Input() id!: string;
+  @Input() date!: string | null;
+  @Input() auteur!: string;
+  @Input() text!: string;
 
 }

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Chat } from '../interface/Chat';
 import { HttpClient } from '@angular/common/http';
+import { ChatResponse } from '../interface/ChatResponse';
+import { ChatRequest } from '../interface/ChatRequest';
 
 @Injectable({
   providedIn: 'root',
@@ -15,27 +16,26 @@ export class ApiChat {
   ) {
   }
 
-  getAllChats(): Observable<Chat[]> {
+  getAllChats(): Observable<ChatResponse[]> {
 
-    return this.httpClient.get<Chat[]>(
+    return this.httpClient.get<ChatResponse[]>(
       this.URL_API + '/'
     );
 
   }
 
-  getLastChat(): Observable<Chat> {
+  getLastChat(): Observable<ChatResponse> {
 
-    return this.httpClient.get<Chat>(
+    return this.httpClient.get<ChatResponse>(
       this.URL_API + '/getLastChat'
     );
 
   }
 
-  postChat(
-    chat: Chat
-  ): Observable<Chat> {
+  
+  postChat(chat: ChatRequest): Observable<ChatResponse> {
 
-    return this.httpClient.post<Chat>(
+    return this.httpClient.post<ChatResponse>(
       this.URL_API + '/postChat',
       chat
     );

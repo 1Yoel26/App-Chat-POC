@@ -2,4 +2,12 @@ div{
     background-color: antiquewhite;
     padding: 20px;
     border-radius: 20px;
+    margin: 15px;
+    width: 60%;
+
+    margin-left: auto; /* ✅ Aligne la div à droite */
+}
+
+p{
+    white-space: pre-line;
 }

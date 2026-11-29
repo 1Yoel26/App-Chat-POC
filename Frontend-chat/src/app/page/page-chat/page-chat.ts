@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,8 +8,12 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ApiChat } from '../../service/api-chat';
-import { Chat } from '../../interface/Chat';
 import { MessageClient } from '../../component/message-client/message-client';
+import { ChatRequest } from '../../interface/ChatRequest';
+import { ChatResponse } from '../../interface/ChatResponse';
+import { MessageSupport } from '../../component/message-support/message-support';
+import { BehaviorSubject, Observable, switchMap } from 'rxjs';
+import { AsyncPipe, DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-page-chat',
@@ -22,16 +26,23 @@ import { MessageClient } from '../../component/message-client/message-client';
     MatSelectModule,
     MatRadioModule,
     ReactiveFormsModule,
-    MessageClient
+    MessageClient,
+    MessageSupport,
+    AsyncPipe,
+    DatePipe
 ],
   templateUrl: './page-chat.html',
   styleUrl: './page-chat.scss',
 })
 export class PageChat implements OnInit{ 
 
-  formulaireChat!: FormGroup;
+  formChat!: FormGroup;
 
-  public listDesMessages!: Chat[];
+  public listeMessages$!: Observable<ChatResponse[]>;
+  
+  public lastMessage!: ChatResponse; 
+
+  formValide: boolean = false;
 
   constructor(
     private serviceApi: ApiChat
@@ -40,83 +51,53 @@ export class PageChat implements OnInit{
 
   ngOnInit(): void {
 
-    this.formulaireChat = new FormGroup({
+    this.listeMessages$ = this.serviceApi.getAllChats();
 
-      auteur: new FormControl(
-        'Client',
+    this.formChat = new FormGroup({
+      auteur: new FormControl('Client', [
         Validators.required
-      ),
-
-      contenuMessage: new FormControl(
-        '',
-        Validators.required
+      ]),
+      contenuMessage: new FormControl('', [
+        Validators.required,
+        Validators.minLength(2)
+      ]
       )
-
     });
 
 
-
+   
 
     
-
+    
   }
 
 
-  public envoyer(): void{
+  public envoyerMessage(){
+    if(this.formChat.valid){
 
+      this.formValide = true;
 
-    const chatPost: Chat = {
+      const contenuFormulaire : ChatRequest = {
 
-      auteur: this.formulaireChat.value.auteur,
+        auteur: this.formChat.value.auteur,
+        contenuMessage: this.formChat.value.contenuMessage
 
-      contenuMessage: this.formulaireChat.value.contenuMessage
+      };
+      
+      this.serviceApi.postChat(contenuFormulaire).subscribe(
+        (dernierMessage: ChatResponse)=>{
+          this.lastMessage = dernierMessage;
+        }
+      );
 
-    };
+      this.formChat.reset();
 
-    this.serviceApi.postChat(chatPost).subscribe();
+      // rechargement du dernier message envoyé : 
+      
 
-    this.formulaireChat.reset();
-
-
-    this.serviceApi.getAllChats().subscribe({
-
-      next: (messages) => {
-
-        this.listDesMessages = messages;
-
-      },
-
-      error: (erreur) => {
-
-        console.error(erreur);
-
-      }
-
-    });
-
+    }else{
+      this.formValide = false;
+    }
   }
-
-
-  public getAllMessage(): void {
-
-    this.serviceApi.getAllChats().subscribe({
-
-      next: (messages) => {
-
-        this.listDesMessages = messages;
-
-      },
-
-      error: (erreur) => {
-
-        console.error(erreur);
-
-      }
-
-    });
-
-  }
-  
-
 
 }
