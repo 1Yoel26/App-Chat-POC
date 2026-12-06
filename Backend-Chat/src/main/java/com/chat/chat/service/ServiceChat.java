@@ -16,11 +16,12 @@ public class ServiceChat {
 	private RepositoryChat repositoryChat;
 	
 	
-	public void postMessage(Chat infoChat) {
+	public Chat postMessage(Chat infoChat) {
 
-		infoChat.setDateEnvoi(
+		 infoChat.setDateEnvoi(
 				LocalDateTime.now());
-		repositoryChat.save(infoChat);
+
+		return repositoryChat.save(infoChat);
 		
 	}
 	
@@ -30,8 +31,4 @@ public class ServiceChat {
 		return repositoryChat.findAllByOrderByDateEnvoiDesc();
 	}
 
-	public Chat getLastMessage() {
-
-		return repositoryChat.findFirstByOrderByDateEnvoiDesc();
-	}
 }

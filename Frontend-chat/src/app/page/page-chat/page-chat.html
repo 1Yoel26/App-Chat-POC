@@ -64,29 +64,6 @@
 
 <div class="div-chat">
 
-    @if (lastMessage) {
-
-        @if (lastMessage.auteur=="Client") {
-                    <app-message-client
-                    [id]="lastMessage.idMessage"
-                    [auteur]="lastMessage.auteur"
-                    [date]="lastMessage.dateEnvoi | date:'dd/MM/yyyy HH:mm'"
-                    [text]="lastMessage.contenuMessage"
-                    ></app-message-client>
-                }
-
-                @else if (lastMessage.auteur=="Support") {
-
-                    <app-message-support
-                    [id]="lastMessage.idMessage"
-                    [auteur]="lastMessage.auteur"
-                    [date]="lastMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
-                    [text]="lastMessage.contenuMessage"
-                    ></app-message-support>
-                } 
-
-    }
-
 
     @if (listeMessages$ | async; as listeMessages) {
 
@@ -102,16 +79,16 @@
                     ></app-message-client>
                 }
 
-                @else if (unMessage.auteur=="Support") {
+            @else if (unMessage.auteur=="Support") {
 
-                    <app-message-support
-                    [id]="unMessage.idMessage"
-                    [auteur]="unMessage.auteur"
-                    [date]="unMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
-                    [text]="unMessage.contenuMessage"
-                    ></app-message-support>
-                } 
-            }
+                <app-message-support
+                [id]="unMessage.idMessage"
+                [auteur]="unMessage.auteur"
+                [date]="unMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
+                [text]="unMessage.contenuMessage"
+                ></app-message-support>
+            } 
+        }
     }
 
     

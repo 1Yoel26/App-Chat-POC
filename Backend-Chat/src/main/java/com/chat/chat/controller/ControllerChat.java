@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,15 +18,20 @@ public class ControllerChat {
 	
 	@Autowired
 	private ServiceChat serviceChat;
+
+	@Autowired
+	private SimpMessagingTemplate simpMessagingTemplate;
 	
 	@PostMapping("/postChat")
 	public ResponseEntity<Chat> postChat(@RequestBody Chat infoChat) {
-		
-		serviceChat.postMessage(infoChat);
 
-		Chat lastChat = serviceChat.getLastMessage();
+		Chat messageCompletEnvoyer = serviceChat.postMessage(infoChat);
 
-		return ResponseEntity.ok(lastChat);
+
+		//envois par Web Socket du nouveaux message:
+		simpMessagingTemplate.convertAndSend("/canalDeDiffusionDuMessageDepuisSpring/notification", messageCompletEnvoyer);
+
+		return ResponseEntity.ok(messageCompletEnvoyer);
 		
 	}
 	
@@ -39,14 +45,5 @@ public class ControllerChat {
 		
 	}
 
-
-	@GetMapping("/getLastChat")
-	public ResponseEntity<Chat> getLastChat() {
-
-		Chat lastChat = serviceChat.getLastMessage();
-
-		return ResponseEntity.ok(lastChat);
-
-	}
 
 }

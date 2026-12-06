@@ -14,6 +14,7 @@ import { ChatResponse } from '../../interface/ChatResponse';
 import { MessageSupport } from '../../component/message-support/message-support';
 import { BehaviorSubject, Observable, switchMap } from 'rxjs';
 import { AsyncPipe, DatePipe } from '@angular/common';
+import { ServiceWebSocketChat } from '../../service/service-web-socket-chat';
 
 @Component({
   selector: 'app-page-chat',
@@ -39,13 +40,13 @@ export class PageChat implements OnInit{
   formChat!: FormGroup;
 
   public listeMessages$!: Observable<ChatResponse[]>;
-  
-  public lastMessage!: ChatResponse; 
+   
 
   formValide: boolean = false;
 
   constructor(
-    private serviceApi: ApiChat
+    private serviceApi: ApiChat,
+    private serviceWebSocket: ServiceWebSocketChat
   ){}
 
 
@@ -84,15 +85,9 @@ export class PageChat implements OnInit{
 
       };
       
-      this.serviceApi.postChat(contenuFormulaire).subscribe(
-        (dernierMessage: ChatResponse)=>{
-          this.lastMessage = dernierMessage;
-        }
-      );
+      this.serviceApi.postChat(contenuFormulaire).subscribe();
 
-      this.formChat.reset();
-
-      // rechargement du dernier message envoyé : 
+      this.formChat.reset(); 
       
 
     }else{

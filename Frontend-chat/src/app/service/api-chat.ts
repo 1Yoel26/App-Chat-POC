@@ -24,14 +24,6 @@ export class ApiChat {
 
   }
 
-  getLastChat(): Observable<ChatResponse> {
-
-    return this.httpClient.get<ChatResponse>(
-      this.URL_API + '/getLastChat'
-    );
-
-  }
-
   
   postChat(chat: ChatRequest): Observable<ChatResponse> {
 
