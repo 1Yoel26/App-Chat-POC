@@ -79,6 +79,67 @@ Les anciens messages sont chargés par HTTP. Les nouveaux messages reçus par We
 
 **Limite volontaire :** ce PoC n'utilise pas de comptes utilisateurs ni d'authentification. Il ne représente donc pas, à lui seul, toutes les exigences de sécurité de l'application finale.
 
+
+
+## 6. Base de données PostgreSQL
+
+Le projet contient deux scripts SQL permettant de créer les bases de données PostgreSQL.
+
+### Base de données YourCarYourWay
+
+Cette base correspond à l'architecture prévue pour l'application complète YourCarYourWay.
+
+Elle contient 10 tables permettant de gérer les utilisateurs, les agences, les offres de location, les réservations, les paiements et le support client.
+
+**Fichier SQL :**
+
+`Database/Bdd_Your_Car_Your_Way.sql`
+
+### Base de données du PoC
+
+Cette base correspond au PoC de chat en temps réel développé avec Angular et Spring Boot.
+
+Elle contient une table `chat_message` permettant de stocker :
+
+- L'identifiant du message.
+- L'expéditeur (Client ou Support).
+- Le contenu du message.
+- La date et l'heure d'envoi.
+
+**Fichier SQL :**
+
+`Database/Bdd_Poc.sql`
+
+### Installation des bases de données
+
+1. Ouvrir pgAdmin 4 et se connecter au serveur PostgreSQL.
+2. Créer deux bases de données :
+   - `yourcaryourway` : pour l'application complète.
+   - `bdd_poc` : pour le PoC de chat.
+3. Sélectionner la base `yourcaryourway`.
+4. Ouvrir le **Query Tool** (outil de requêtes SQL).
+5. Exécuter le fichier `Database/Bdd_Your_Car_Your_Way.sql`.
+6. Sélectionner ensuite la base `bdd_poc`.
+7. Exécuter le fichier `Database/Bdd_Poc.sql`.
+
+### Vérification
+
+Dans pgAdmin 4, accéder à :
+
+`Databases > Nom de la base > Schemas > public > Tables`
+
+Les tables suivantes doivent apparaître :
+
+- **YourCarYourWay** : 10 tables avec leurs relations.
+- **PoC** : 1 table `chat_message`.
+
+### Remarque
+
+Les deux scripts créent uniquement la structure des bases de données, sans données enregistrées.
+
+Le nom de la base du PoC doit correspondre à celui configuré dans le fichier `application.properties` du Backend Spring Boot.
+
+
 ---
 
 **Projet :** YourCarYourWay  

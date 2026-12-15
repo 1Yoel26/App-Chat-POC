@@ -2,6 +2,41 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
 
+
+## Base de données PostgreSQL
+
+Le projet utilise PostgreSQL pour stocker les données.
+
+Le script SQL permettant de créer la base de données
+est disponible dans :
+
+`Database/Bdd_Your_Car_Your_Way.sql`
+
+### Installation de la base de données
+
+1. Ouvrir pgAdmin et se connecter au serveur PostgreSQL.
+
+2. Créer une nouvelle base de données nommée `yourcaryourway`.
+
+3. Sélectionner cette base de données.
+
+4. Ouvrir le Query Tool (outil de requêtes SQL).
+
+5. Ouvrir le fichier `Database/Bdd_Your_Car_Your_Way.sql`.
+
+6. Exécuter le script SQL avec le bouton ▶.
+
+Les tables et leurs relations seront automatiquement créées.
+
+### Vérification
+
+Dans pgAdmin, ouvrir :
+
+`Databases > yourcaryourway > Schemas > public > Tables`
+
+Les tables définies dans le script SQL doivent apparaître.
+
+
 ## Development server
 
 To start a local development server, run:
