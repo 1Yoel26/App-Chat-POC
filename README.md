@@ -140,6 +140,38 @@ Les deux scripts créent uniquement la structure des bases de données, sans don
 Le nom de la base du PoC doit correspondre à celui configuré dans le fichier `application.properties` du Backend Spring Boot.
 
 
+
+## 7. Configuration du Backend Spring Boot
+
+Le Backend Spring Boot utilise un fichier `.env` pour récupérer
+les informations nécessaires à la connexion PostgreSQL.
+
+Pour configurer le projet :
+
+1. Ouvrir le dossier `Backend-Chat`.
+2. Copier le fichier `.env.example`.
+3. Renommer la copie en `.env`.
+4. Renseigner les informations de connexion PostgreSQL :
+
+```properties
+DB_URL=jdbc:postgresql://localhost:5432/VOTRE_NOM_DE_BDD_POC_CHAT
+DB_USERNAME=VOTRE_USERNAME_POSTGRES
+DB_PASSWORD=VOTRE_MOT_DE_PASSE_POSTGRES
+```
+
+5. Dans IntelliJ IDEA, ouvrir `Run > Edit Configurations`.
+6. Sélectionner la configuration de lancement du Backend Spring Boot.
+7. Charger le fichier `.env` dans les variables d'environnement.
+8. Démarrer le Backend Spring Boot.
+
+### Sécurité
+
+Le fichier `.env` contient des informations confidentielles
+et ne doit jamais être envoyé sur GitHub.
+
+Seul le fichier `.env.example`, sans véritables identifiants,
+est partagé pour faciliter l'installation du projet.
+
 ---
 
 **Projet :** YourCarYourWay  
