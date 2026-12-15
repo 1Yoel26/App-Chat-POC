@@ -175,6 +175,6 @@ est partagé pour faciliter l'installation du projet.
 ---
 
 **Projet :** YourCarYourWay  
-**Cadre :** OpenClassrooms  
+**Cadre :** Projet OpenClassrooms  
 **Auteur :** Yoel ILLOUZ
 
