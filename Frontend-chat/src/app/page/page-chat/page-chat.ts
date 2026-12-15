@@ -40,19 +40,23 @@ export class PageChat implements OnInit{
   formChat!: FormGroup;
 
   public listeMessages$!: Observable<ChatResponse[]>;
-   
+  
+  public listeNewMessageRecept: ChatResponse[] = [];
 
   formValide: boolean = false;
 
   constructor(
     private serviceApi: ApiChat,
-    private serviceWebSocket: ServiceWebSocketChat
+    private serviceWebSocket: ServiceWebSocketChat,
+    private changeDetector: ChangeDetectorRef
+  
   ){}
 
 
   ngOnInit(): void {
 
     this.listeMessages$ = this.serviceApi.getAllChats();
+
 
     this.formChat = new FormGroup({
       auteur: new FormControl('Client', [
@@ -66,10 +70,15 @@ export class PageChat implements OnInit{
     });
 
 
-   
+    this.serviceWebSocket.observableNewMessage.subscribe(
+      (message: ChatResponse)=>{
 
-    
-    
+        this.listeNewMessageRecept.unshift(message);
+        this.changeDetector.detectChanges();
+      
+      }
+    )
+
   }
 
 
@@ -93,6 +102,7 @@ export class PageChat implements OnInit{
     }else{
       this.formValide = false;
     }
+
   }
 
 }

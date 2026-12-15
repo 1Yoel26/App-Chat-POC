@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { ChangeDetectorRef, Injectable } from '@angular/core';
 import { Client } from '@stomp/stompjs';
 import { ChatResponse } from '../interface/ChatResponse';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -9,13 +10,12 @@ export class ServiceWebSocketChat {
 
   private webSocketClient!: Client;
   private URL_WS : string = "ws://localhost:8080/ws";
-
+  private subjectNewMessage: Subject<ChatResponse> = new Subject<ChatResponse>();
+  public observableNewMessage: Observable<ChatResponse> = this.subjectNewMessage.asObservable();
   
   constructor(
     
   ){
-
-    (window as any).global = window;
 
     this.webSocketClient = new Client();
     this.configurationWebSocket();
@@ -41,6 +41,12 @@ export class ServiceWebSocketChat {
           (nouveauMessageRecu: any)=>{
 
             console.log(nouveauMessageRecu.body);
+
+            const messageConvertitEnJs: ChatResponse = JSON.parse(nouveauMessageRecu.body);
+
+            console.log(messageConvertitEnJs);
+
+            this.subjectNewMessage.next(messageConvertitEnJs);
 
           }
         );

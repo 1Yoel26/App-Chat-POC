@@ -8,7 +8,6 @@ import { Component, Input } from '@angular/core';
 })
 export class MessageSupport {
 
-  @Input() id!: string;
   @Input() date!: string | null;
   @Input() auteur!: string;
   @Input() text!: string;

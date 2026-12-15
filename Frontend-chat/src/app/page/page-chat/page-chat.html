@@ -65,6 +65,34 @@
 <div class="div-chat">
 
 
+    <!--Affichage des derniers messages reçu en temps réels-->
+
+    @for (unMessage of listeNewMessageRecept; track $index) {
+        @if (unMessage.auteur=="Client") {
+                    <app-message-client
+                    [id]="unMessage.idMessage"
+                    [auteur]="unMessage.auteur"
+                    [date]="unMessage.dateEnvoi | date:'dd/MM/yyyy HH:mm'"
+                    [text]="unMessage.contenuMessage"
+                    ></app-message-client>
+                }
+
+            @else if (unMessage.auteur=="Support") {
+
+                <app-message-support
+                [id]="unMessage.idMessage"
+                [auteur]="unMessage.auteur"
+                [date]="unMessage.dateEnvoi | date: 'dd/MM/yyyy HH:mm'"
+                [text]="unMessage.contenuMessage"
+                ></app-message-support>
+            } 
+    }
+
+
+
+
+    <!--Récupèration des messages de la Bdd-->
+
     @if (listeMessages$ | async; as listeMessages) {
 
         @for (unMessage of listeMessages; track $index) {

@@ -1,7 +1,16 @@
-div{
-    background-color: rgb(136, 202, 232);
+.div-message{
+    background-color: rgb(160, 207, 237);
     padding: 20px;
     border-radius: 20px;
     margin: 15px;
     width: 60%;
+}
+
+p{
+    white-space: pre-line;
+}
+
+.div-flex{
+    display: flex;
+    justify-content: space-between;
 }
